@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.tools.nar"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 35
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -21,7 +21,7 @@ android {
     defaultConfig {
         applicationId = "com.tools.nar"
         minSdk = 23
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled true
@@ -29,8 +29,6 @@ android {
 
     buildTypes {
         release {
-            // Untuk developer test, sementara pakai debug signing
-            // Ganti dengan keystore sendiri nanti
             signingConfig = signingConfigs.debug
         }
     }
