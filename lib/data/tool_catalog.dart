@@ -1,0 +1,53 @@
+
+import 'package:flutter/material.dart';
+import '../models/tool_item.dart';
+
+const toolCatalog = <ToolItem>[
+  ToolItem(name: 'AI Chat', description: 'Chat dengan model AI dari API Siputzx.', icon: Icons.auto_awesome_rounded, category: ToolCategory.ai, status: 'API integration'),
+  ToolItem(name: 'AI Bible Search', description: 'Pencarian topik Alkitab melalui AI.', icon: Icons.menu_book_rounded, category: ToolCategory.ai, status: 'API integration'),
+  ToolItem(name: 'Object Remover', description: 'Hapus objek yang mengganggu dari foto.', icon: Icons.auto_fix_high_rounded, category: ToolCategory.photo, status: 'AI provider diperlukan'),
+  ToolItem(name: 'Background Remover', description: 'Pisahkan subjek dari latar foto.', icon: Icons.person_remove_alt_1_rounded, category: ToolCategory.photo, status: 'AI provider diperlukan'),
+  ToolItem(name: 'Photo Enhance', description: 'Tingkatkan kejernihan dan kualitas foto.', icon: Icons.hd_rounded, category: ToolCategory.photo, status: 'AI provider diperlukan'),
+  ToolItem(name: 'Canvas Effects', description: 'Efek gambar, avatar, meme, dan edit canvas.', icon: Icons.palette_rounded, category: ToolCategory.maker, status: 'API integration'),
+  ToolItem(name: 'Crop & Resize', description: 'Potong dan ubah ukuran gambar.', icon: Icons.crop_rounded, category: ToolCategory.photo, status: 'Dalam pengembangan'),
+  ToolItem(name: 'Media Downloader', description: 'Simpan media publik yang memang boleh diunduh.', icon: Icons.download_rounded, category: ToolCategory.download, status: 'API integration'),
+  ToolItem(name: 'Stream Hub', description: 'Cari konten YouTube dan SoundCloud; buka sumber resminya.', icon: Icons.play_circle_fill_rounded, category: ToolCategory.media, status: 'Search API + WebView'),
+  ToolItem(name: 'YouTube Search', description: 'Cari video dan channel YouTube.', icon: Icons.smart_display_rounded, category: ToolCategory.media, status: 'API integration'),
+  ToolItem(name: 'SoundCloud Search', description: 'Cari audio dan profil SoundCloud.', icon: Icons.graphic_eq_rounded, category: ToolCategory.media, status: 'API integration'),
+  ToolItem(name: 'WebView Browser', description: 'Buka situs web di dalam ToolsNar.', icon: Icons.language_rounded, category: ToolCategory.web, status: 'Tersedia'),
+  ToolItem(name: 'HTML Viewer', description: 'Tulis, preview, dan tampilkan HTML/CSS.', icon: Icons.html_rounded, category: ToolCategory.developer, status: 'Tersedia'),
+  ToolItem(name: 'JavaScript Lab', description: 'Uji JavaScript di WebView sandbox.', icon: Icons.javascript_rounded, category: ToolCategory.developer, status: 'Tersedia'),
+  ToolItem(name: 'API Explorer', description: 'Jalankan endpoint API Siputzx dengan parameter sendiri.', icon: Icons.api_rounded, category: ToolCategory.developer, status: 'Tersedia'),
+  ToolItem(name: 'Download Manager', description: 'Lihat dan kelola unduhan ToolsNar.', icon: Icons.folder_open_rounded, category: ToolCategory.download, status: 'Dalam pengembangan'),
+  ToolItem(name: 'Image to PDF', description: 'Gabungkan gambar menjadi dokumen PDF.', icon: Icons.picture_as_pdf_rounded, category: ToolCategory.documents, status: 'Dalam pengembangan'),
+  ToolItem(name: 'PDF Merge & Split', description: 'Gabungkan atau pisahkan dokumen PDF.', icon: Icons.library_books_rounded, category: ToolCategory.documents, status: 'Dalam pengembangan'),
+  ToolItem(name: 'QR Generator', description: 'Buat QR code dari teks atau tautan.', icon: Icons.qr_code_2_rounded, category: ToolCategory.utility, status: 'Tersedia'),
+  ToolItem(name: 'QR Scanner', description: 'Pindai QR menggunakan kamera.', icon: Icons.qr_code_scanner_rounded, category: ToolCategory.utility, status: 'Tersedia'),
+  ToolItem(name: 'Calculator', description: 'Kalkulator sederhana untuk kebutuhan harian.', icon: Icons.calculate_rounded, category: ToolCategory.utility, status: 'Tersedia'),
+  ToolItem(name: 'Unit Converter', description: 'Konversi panjang, berat, dan suhu.', icon: Icons.swap_horiz_rounded, category: ToolCategory.utility, status: 'Tersedia'),
+  ToolItem(name: 'OCR Scanner', description: 'Ekstrak teks dari gambar.', icon: Icons.document_scanner_rounded, category: ToolCategory.ai, status: 'ML integration diperlukan'),
+  ToolItem(name: 'Translator', description: 'Terjemahkan teks antarbahasa.', icon: Icons.translate_rounded, category: ToolCategory.ai, status: 'API integration'),
+  ToolItem(name: 'News Reader', description: 'Headline dari media berita Indonesia.', icon: Icons.newspaper_rounded, category: ToolCategory.info, status: 'API integration'),
+  ToolItem(name: 'Weather & BMKG', description: 'Info cuaca dan gempa BMKG.', icon: Icons.cloud_rounded, category: ToolCategory.info, status: 'API integration'),
+  ToolItem(name: 'Games & Quiz', description: 'Tebak kata, matematika, dan kuis ringan.', icon: Icons.extension_rounded, category: ToolCategory.games, status: 'API integration'),
+  ToolItem(name: 'Sticker Search', description: 'Cari paket stiker Telegram publik.', icon: Icons.emoji_emotions_rounded, category: ToolCategory.maker, status: 'API integration'),
+  ToolItem(name: 'Text Maker', description: 'Buat gambar teks dan tipografi.', icon: Icons.text_fields_rounded, category: ToolCategory.maker, status: 'API integration'),
+  ToolItem(name: 'Public Profile Lookup', description: 'Lihat informasi profil publik yang tersedia.', icon: Icons.person_search_rounded, category: ToolCategory.utility, status: 'API integration'),
+  ToolItem(name: 'Private Vault', description: 'Ruang penyimpanan lokal dengan proteksi.', icon: Icons.lock_rounded, category: ToolCategory.privacy, status: 'Perlu implementasi keamanan'),
+  ToolItem(name: 'Metadata Viewer', description: 'Periksa metadata file yang dipilih.', icon: Icons.info_outline_rounded, category: ToolCategory.privacy, status: 'Dalam pengembangan'),
+];
+
+String categoryName(ToolCategory category) => switch (category) {
+  ToolCategory.photo => 'Photo',
+  ToolCategory.download => 'Downloader',
+  ToolCategory.media => 'Stream & Media',
+  ToolCategory.documents => 'Documents',
+  ToolCategory.privacy => 'Privacy',
+  ToolCategory.utility => 'Utilities',
+  ToolCategory.ai => 'AI Tools',
+  ToolCategory.web => 'Web',
+  ToolCategory.developer => 'Developer',
+  ToolCategory.maker => 'Maker',
+  ToolCategory.games => 'Games',
+  ToolCategory.info => 'Info',
+};
