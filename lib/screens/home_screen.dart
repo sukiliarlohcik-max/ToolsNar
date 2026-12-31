@@ -126,14 +126,14 @@ class _HomeScreenState extends State<HomeScreen> {
         margin: const EdgeInsets.symmetric(horizontal: 3), padding: const EdgeInsets.symmetric(vertical: 9),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(19),
-          color: _tab == index ? widget.accent.withValues(alpha: .18) : Colors.transparent,
-          border: _tab == index ? Border.all(color: widget.accent.withValues(alpha: .45)) : null,
+          color: _tab == index ? widget.accent.withOpacity(.18) : Colors.transparent,
+          border: _tab == index ? Border.all(color: widget.accent.withOpacity(.45)) : null,
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 21, color: _tab == index ? widget.accent : Theme.of(context).iconTheme.color?.withValues(alpha: .58)),
+          Icon(icon, size: 21, color: _tab == index ? widget.accent : Theme.of(context).iconTheme.color?.withOpacity(.58)),
           const SizedBox(height: 3),
           Text(label, style: TextStyle(fontSize: 10, fontWeight: _tab == index ? FontWeight.bold : FontWeight.normal,
-            color: _tab == index ? widget.accent : Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: .65))),
+            color: _tab == index ? widget.accent : Theme.of(context).textTheme.bodySmall?.color?.withOpacity(.65))),
         ]))),
   );
 
@@ -185,7 +185,7 @@ class _HomeScreenState extends State<HomeScreen> {
       const SizedBox(height: 19),
       Row(children: [
         const Expanded(child: Text('Quick Actions', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 19))),
-        Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), decoration: BoxDecoration(borderRadius: BorderRadius.circular(30), color: widget.accent.withValues(alpha: .14), border: Border.all(color: widget.accent.withValues(alpha: .45))),
+        Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), decoration: BoxDecoration(borderRadius: BorderRadius.circular(30), color: widget.accent.withOpacity(.14), border: Border.all(color: widget.accent.withOpacity(.45))),
           child: Text('TOOLS', style: TextStyle(color: widget.accent, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1))),
       ]),
       const SizedBox(height: 10),
@@ -205,8 +205,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _devicePanel(BuildContext context) {
     final d = _android;
-    final ram = d == null || d.physicalRamSize <= 0 ? 'Tidak tersedia' : '${(d.physicalRamSize / 1024).toStringAsFixed(1)} GB';
-    final storage = d == null || d.totalDiskSize <= 0 ? 'Tidak tersedia' : '${(d.totalDiskSize / (1024*1024*1024)).toStringAsFixed(1)} GB';
+    final ram = 'Tidak tersedia'; // physicalRamSize belum stabil di semua versi device_info_plus
+    final storage = 'Tidak tersedia'; // totalDiskSize belum stabil di semua versi device_info_plus
     final values = <List<String>>[
       ['Device', d == null ? 'Membaca perangkat...' : '${d.manufacturer} ${d.model}'],
       ['Chipset / SoC*', d == null ? '...' : (d.hardware.isNotEmpty ? d.hardware : d.product)],
@@ -275,7 +275,7 @@ class _HomeScreenState extends State<HomeScreen> {
     const Text('Tentang pembuat dan alasan ToolsNar dibuat.', style: TextStyle(color: Colors.white60)),
     const SizedBox(height: 16),
     GlassPanel(child: Column(children: [
-      Container(width: 76, height: 76, decoration: BoxDecoration(shape: BoxShape.circle, color: widget.accent.withValues(alpha: .16), border: Border.all(color: widget.accent.withValues(alpha: .5))),
+      Container(width: 76, height: 76, decoration: BoxDecoration(shape: BoxShape.circle, color: widget.accent.withOpacity(.16), border: Border.all(color: widget.accent.withOpacity(.5))),
         child: Icon(Icons.person_rounded, size: 42, color: widget.accent)),
       const SizedBox(height: 12),
       const Text('Nama Pembuat', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20)),
@@ -326,7 +326,7 @@ class _HomeScreenState extends State<HomeScreen> {
           borderRadius: BorderRadius.circular(30), child: Container(width: 39, height: 39,
             decoration: BoxDecoration(shape: BoxShape.circle, color: c,
               border: Border.all(color: widget.accent == c ? Colors.white : Colors.transparent, width: 3),
-              boxShadow: [if (widget.accent == c) BoxShadow(color: c.withValues(alpha: .5), blurRadius: 12)]),
+              boxShadow: [if (widget.accent == c) BoxShadow(color: c.withOpacity(.5), blurRadius: 12)]),
             child: widget.accent == c ? const Icon(Icons.check, color: Colors.black, size: 20) : null))).toList()),
       ])),
       const SizedBox(height: 12),
@@ -345,7 +345,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _quick(String title, String subtitle, IconData icon, VoidCallback onTap) => InkWell(onTap: onTap, borderRadius: BorderRadius.circular(20),
     child: GlassPanel(child: Row(children: [
-      Container(width: 40, height: 40, decoration: BoxDecoration(color: widget.accent.withValues(alpha: .17), borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: widget.accent)),
+      Container(width: 40, height: 40, decoration: BoxDecoration(color: widget.accent.withOpacity(.17), borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: widget.accent)),
       const SizedBox(width: 9),
       Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
@@ -355,7 +355,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _toolTile(ToolItem tool) => Padding(padding: const EdgeInsets.only(bottom: 9), child: InkWell(onTap: () => _openTool(tool), borderRadius: BorderRadius.circular(18),
     child: GlassPanel(child: Row(children: [
-      Container(width: 42, height: 42, decoration: BoxDecoration(color: widget.accent.withValues(alpha: .14), borderRadius: BorderRadius.circular(13)), child: Icon(tool.icon, color: widget.accent)),
+      Container(width: 42, height: 42, decoration: BoxDecoration(color: widget.accent.withOpacity(.14), borderRadius: BorderRadius.circular(13)), child: Icon(tool.icon, color: widget.accent)),
       const SizedBox(width: 11),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(tool.name, style: const TextStyle(fontWeight: FontWeight.bold)),

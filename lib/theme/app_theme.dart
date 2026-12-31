@@ -11,16 +11,16 @@ class AppTheme {
     scaffoldBackgroundColor: deepBlue,
     colorScheme: ColorScheme.dark(
       primary: accent,
-      secondary: accent.withValues(alpha: .72),
+      secondary: accent.withOpacity(.72),
       surface: const Color(0xFF12243A),
     ),
     fontFamily: 'Roboto',
     appBarTheme: const AppBarTheme(backgroundColor: Colors.transparent, elevation: 0),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white.withValues(alpha: .07),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide(color: Colors.white.withValues(alpha: .10))),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide(color: Colors.white.withValues(alpha: .10))),
+      fillColor: Colors.white.withOpacity(.07),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide(color: Colors.white.withOpacity(.10))),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide(color: Colors.white.withOpacity(.10))),
       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide(color: accent)),
     ),
   );

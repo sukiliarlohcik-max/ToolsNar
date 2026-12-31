@@ -49,8 +49,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         Opacity(opacity: .34, child: FittedBox(fit: BoxFit.cover,
           child: SizedBox(width: _video!.value.size.width, height: _video!.value.size.height,
             child: VideoPlayer(_video!)))),
-      Positioned(top: -100, right: -80, child: _orb(260, AppTheme.blue.withValues(alpha: .16))),
-      Positioned(bottom: 60, left: -100, child: _orb(280, const Color(0xFF9A5CFF).withValues(alpha: .12))),
+      Positioned(top: -100, right: -80, child: _orb(260, AppTheme.blue.withOpacity(.16))),
+      Positioned(bottom: 60, left: -100, child: _orb(280, const Color(0xFF9A5CFF).withOpacity(.12))),
       SafeArea(child: Padding(padding: const EdgeInsets.fromLTRB(24, 28, 24, 26),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Spacer(),
@@ -62,7 +62,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 borderRadius: BorderRadius.circular(34),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.blue.withValues(alpha: .22),
+                    color: AppTheme.blue.withOpacity(.22),
                     blurRadius: 34,
                     spreadRadius: 2,
                   ),
